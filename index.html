@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto-Sculpture · Body Shaped by Data</title>
+<style>
+  :root{
+    --bone:#f4f1ea; --ink:#1c1a17; --muted:#6f6a61; --line:#d8d2c6;
+    --stone:#cfc8ba; --stone-dark:#a59c8c; --accent:#3a352e;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bone);color:var(--ink);font-family:var(--sans);
+    line-height:1.75;-webkit-font-smoothing:antialiased;font-size:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px}
+  header.top{display:flex;justify-content:space-between;align-items:center;
+    padding:22px 28px;border-bottom:1px solid var(--line);max-width:980px;margin:0 auto}
+  .brand{font-family:var(--serif);font-size:20px;letter-spacing:.02em}
+  .langs{display:flex;gap:4px}
+  .langs button{font-family:var(--sans);font-size:13px;color:var(--muted);
+    background:none;border:1px solid var(--line);border-radius:2px;padding:5px 11px;cursor:pointer;transition:.2s}
+  .langs button:hover{color:var(--ink)}
+  .langs button.on{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+
+  .hero{padding:74px 0 50px;text-align:center}
+  .hero h1{font-family:var(--serif);font-size:62px;font-weight:500;line-height:1.04}
+  .hero .sub{font-family:var(--serif);font-size:24px;font-style:italic;color:var(--accent);margin-top:10px}
+  .hero .meta{font-size:13px;color:var(--muted);margin-top:24px;letter-spacing:.04em}
+
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+  h2{font-family:var(--serif);font-size:30px;font-weight:500;margin-bottom:18px}
+  p.body{font-size:17px;color:#33302b;max-width:66ch}
+
+  .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:24px}
+  @media(max-width:860px){.grid7{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:520px){.grid7{grid-template-columns:repeat(2,1fr)}}
+  .day{cursor:pointer;border:1px solid transparent;border-radius:3px;padding:6px;transition:.2s;text-align:center}
+  .day:hover{border-color:var(--line);background:#fff}
+  .day.sel{border-color:var(--ink);background:#fff}
+  .day img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:left top;background:#e9e4da;border-radius:2px}
+  .day .lab{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:7px}
+
+  .lab2{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;margin-top:8px}
+  @media(max-width:760px){.lab2{grid-template-columns:1fr}}
+  .controls .row{margin-bottom:18px}
+  .controls .rtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .controls .rtop .name b{font-weight:500}
+  .controls .arrow{font-size:12px;color:var(--muted)}
+  .controls .rtop .val{font-family:var(--serif);font-size:18px}
+  input[type=range]{width:100%;accent-color:var(--ink);height:3px}
+  .readout{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;padding-top:14px;border-top:1px dashed var(--line)}
+  .readout div{font-size:12px;color:var(--muted)}
+  .readout b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);font-weight:500}
+  .livedesc{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--accent);margin-top:16px;min-height:54px}
+  .stage{display:flex;justify-content:center}
+  .stage svg{width:100%;max-width:300px;height:auto}
+
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td.k{font-family:var(--serif);font-size:18px}
+  td .ar{color:var(--muted);padding:0 8px}
+
+  ol.proc{list-style:none;counter-reset:s;max-width:66ch}
+  ol.proc li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15px}
+  ol.proc li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;font-family:var(--serif);font-size:18px;color:var(--stone-dark)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer .lic{margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Auto-Sculpture</div>
+  <div class="langs">
+    <button data-lang="zh" class="on">中文</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="it">IT</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Auto-Sculpture</h1>
+    <div class="sub" data-k="subtitle"></div>
+    <div class="meta" data-k="meta"></div>
+  </div>
+
+  <section>
+    <div class="kicker" data-k="k_concept"></div>
+    <h2 data-k="h_concept"></h2>
+    <p class="body" data-k="p_concept"></p>
+  </section>
+
+  <section>
+    <div class="kicker" data-k="k_series"></div>
+    <h2 data-k="h_series"></h2>
+    <p class="body" data-k="hint_series" style="color:var(--muted)"></p>
+    <div class="grid7" id="grid7"></div>
+  </section>
+
+  <section>
+    <div class="kicker" data-k="k_interact"></div>
+    <h2 data-k="h_interact"></h2>
+    <p class="body" data-k="hint_interact" style="color:var(--muted)"></p>
+    <div class="lab2">
+      <div class="controls">
+        <div class="row">
+          <div class="rtop"><span class="name"><b data-k="d_screen"></b> <span class="arrow">→ <span data-k="e_volume"></span></span></span><span class="val"><span id="v_screen">7.6</span> h</span></div>
+          <input type="range" id="screen" min="3" max="12" step="0.1" value="7.6">
+        </div>
+        <div class="row">
+          <div class="rtop"><span class="name"><b data-k="d_unlock"></b> <span class="arrow">→ <span data-k="e_frag"></span></span></span><span class="val"><span id="v_unlock">112</span></span></div>
+          <input type="range" id="unlock" min="50" max="200" step="1" value="112">
+        </div>
+        <div class="row">
+          <div class="rtop"><span class="name"><b data-k="d_step"></b> <span class="arrow">→ <span data-k="e_elong"></span></span></span><span class="val"><span id="v_step">3247</span></span></div>
+          <input type="range" id="step" min="1500" max="17000" step="50" value="3247">
+        </div>
+        <div class="row">
+          <div class="rtop"><span class="name"><b data-k="d_sleep"></b> <span class="arrow">→ <span data-k="e_collapse"></span></span></span><span class="val"><span id="v_sleep">5.2</span> h</span></div>
+          <input type="range" id="sleep" min="3.5" max="9.5" step="0.1" value="5.2">
+        </div>
+        <div class="readout">
+          <div data-k="e_volume"></div><div><b id="f_v">1.0</b></div>
+          <div data-k="e_frag"></div><div><b id="f_f">1.0</b></div>
+          <div data-k="e_elong"></div><div><b id="f_e">1.0</b></div>
+          <div data-k="e_collapse"></div><div><b id="f_c">0.5</b></div>
+        </div>
+        <div class="livedesc" id="livedesc"></div>
+      </div>
+      <div class="stage">
+        <svg id="shape" viewBox="0 0 220 400" role="img" aria-label="generative stone silhouette">
+          <defs><mask id="bodymask"><g id="mbody"></g><g id="mholes"></g></mask></defs>
+          <rect x="0" y="0" width="220" height="400" fill="var(--stone)" mask="url(#bodymask)"></rect>
+          <g id="rims" fill="none" stroke="var(--stone-dark)" stroke-width="0.8" opacity="0.55"></g>
+          <line x1="20" y1="372" x2="200" y2="372" stroke="var(--line)" stroke-width="1"></line>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker" data-k="k_map"></div>
+    <h2 data-k="h_map"></h2>
+    <table>
+      <thead><tr><th data-k="th_data"></th><th></th><th data-k="th_effect"></th></tr></thead>
+      <tbody>
+        <tr><td class="k" data-k="d_screen"></td><td class="ar">→</td><td data-k="e_volume"></td></tr>
+        <tr><td class="k" data-k="d_unlock"></td><td class="ar">→</td><td data-k="e_frag"></td></tr>
+        <tr><td class="k" data-k="d_step"></td><td class="ar">→</td><td data-k="e_elong"></td></tr>
+        <tr><td class="k" data-k="d_sleep"></td><td class="ar">→</td><td data-k="e_collapse"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="kicker" data-k="k_proc"></div>
+    <h2 data-k="h_proc"></h2>
+    <ol class="proc" id="proc"></ol>
+  </section>
+
+</div>
+
+<footer>
+  <div><span data-k="f_code"></span> · <a href="https://github.com/hdhxhddhhdhfdjfdjfufu-creator/auto-sculpture" target="_blank">github.com/…/auto-sculpture</a></div>
+  <div class="lic"><span data-k="f_inst"></span> · CC BY-NC 4.0 · 2026</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
