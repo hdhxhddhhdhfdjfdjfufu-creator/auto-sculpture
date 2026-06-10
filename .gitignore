@@ -8,3 +8,6 @@
 *.blend
 AutoSculpture_Output/
 run_log.txt
+
+# 例外：毕业设计的 .blend 需要纳入版本管理
+!graduation-design/*.blend
